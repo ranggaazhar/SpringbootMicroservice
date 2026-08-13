@@ -1,0 +1,50 @@
+spring:
+  application:
+    name: pokemon-service
+  datasource:
+    url: jdbc:postgresql://localhost:5432/trainingspring
+    username: postgres
+    password: Rambutgondrong123@
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+  cache:
+    type: redis
+    host: localhost
+    port: 6379
+  servlet:
+    multipart:
+      max-file-size: 20MB
+      max-request-size: 20MB
+
+server:
+  servlet:
+    context-path: /pokemon
+  port: 3060
+
+eureka:
+  instance:
+    prefer-ip-address: true
+  client:
+    service-url:
+      defaultZone: http://localhost:9100/eureka/
+
+kafka:
+  bootstrap-servers: localhost:9092
+
+scheduler:
+  test:
+    enabled: true
+    cron: "*/10 * * * * *"
+minio:
+  url: http://localhost:9000
+  access:
+    name: minioadmin
+    secret: minioadmin
+  bucket:
+    name: batch18

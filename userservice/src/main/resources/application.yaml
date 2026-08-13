@@ -1,0 +1,31 @@
+spring:
+  application:
+    name: userservice
+  datasource:
+    url: jdbc:postgresql://localhost:5432/trainingspring
+    username : postgres
+    password : Rambutgondrong123@
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+
+server:
+  servlet:
+    context-path: /user
+  port: 3030
+
+eureka:
+  instance:
+    prefer-ip-address: true
+  client:
+    service-url:
+      defaultZone: http://localhost:9100/eureka/
+
+jwt:
+  secret: 45W4UTN348FN3NFWEJ934NFFIEJW9834JI4OFMOI3N348JF394NG39GN439G43NA
+  expiration: 86400000
